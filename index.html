@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Neon Runner - WebGL 3D Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="glCanvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <div id="hud">
+                <div id="timer">Tempo: <span id="time-value">0.0</span>s</div>
+                <div id="best-time">Melhor: <span id="best-value">0.0</span>s</div>
+                <div id="camera-mode">Câmera: <span id="camera-value">1</span></div>
+            </div>
+
+            <div id="controls-info">
+                <p>← → : Mover lateralmente</p>
+                <p>↑ : Pular</p>
+                <p>↓ : Abaixar</p>
+                <p>C : Trocar câmera</p>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1>CYBERPUNK NEON RUNNER</h1>
+            <p class="subtitle">Fuja do robô perseguidor!</p>
+            <button id="start-button" class="game-button">INICIAR</button>
+            <div class="instructions">
+                <h3>Como Jogar:</h3>
+                <ul>
+                    <li>Use as setas para mover e pular</li>
+                    <li>Desvie dos obstáculos neon</li>
+                    <li>Sobreviva o máximo possível</li>
+                    <li>Pressione C para mudar a câmera</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <h1>GAME OVER</h1>
+            <p class="score">Você sobreviveu: <span id="final-time">0.0</span>s</p>
+            <p class="message" id="game-message"></p>
+            <button id="restart-button" class="game-button">JOGAR NOVAMENTE</button>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="loading-spinner"></div>
+            <p>Carregando texturas...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="math.js"></script>
+    <script src="shaders.js"></script>
+    <script src="models.js"></script>
+    <script src="textures.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
